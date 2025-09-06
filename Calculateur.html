@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Calculateur de prêt hypothécaire</title>
+</head>
+<body>
+
+  <label>Montant du prêt (P) :</label>
+  <input id="P" type="number" step="any" /><br/>
+
+  <label>Taux annuel (%) :</label>
+  <input id="taux" type="number" step="any" /><br/>
+
+  <label>Durée (années) :</label>
+  <input id="annees" type="number" step="1" /><br/>
+
+  <button id="calc">Calculer le paiement mensuel</button>
+
+  <p id="result"></p>
+
+  <script>
+    const Pinput = document.getElementById('P');
+    const tauxInput = document.getElementById('taux');
+    const anneesInput = document.getElementById('annees');
+    const calcBtn = document.getElementById('calc');
+    const resultP = document.getElementById('result');
+
+    function calcMensualite(P, tauxAnn, dureeAns) {
+      
+      if (P <= 0 || tauxAnn < 0 || dureeAns <= 0) return null;
+      const r = tauxAnn / 100 / 12; 
+      const n = dureeAns * 12; 
+      if (r === 0) {
+        return P / n;
+      } else {
+        const factor = Math.pow(1 + r, n);
+        const M = P * (r * factor) / (factor - 1);
+        return M;
+      }
+    }
+
+    calcBtn.addEventListener('click', () => {
+      const P = parseFloat(Pinput.value);
+      const taux = parseFloat(tauxInput.value);
+      const ans = parseInt(anneesInput.value, 10);
+
+      if (isNaN(P) || isNaN(taux) || isNaN(ans)) {
+        alert('Remplis tous les champs avec des valeurs valides.');
+        return;
+      }
+      if (P <= 0 || ans <= 0 || taux < 0) {
+        alert('Montant et durée doivent être positifs, taux >= 0.');
+        return;
+      }
+
+      const M = calcMensualite(P, taux, ans);
+      if (M === null) {
+        alert('Erreur dans les paramètres');
+        return;
+      }
+      resultP.textContent = 'Paiement mensuel : ' + M.toFixed(2) + ' (même devise que P)';
+    });
+  </script>
+</body>
+</html>

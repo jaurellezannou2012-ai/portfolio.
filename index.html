@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio personnel d'un développeur web." />
+
+  <style>
+    :root{
+      --bg:#0d0f12;
+      --bg-soft:#11151a;
+      --card:#f5f7fb;
+      --muted:#8a94a6;
+      --text:#0b0e12;
+      --white:#fff;
+      --brand:#17d4c2;          
+      --brand-strong:#10b4a5;
+      --shadow:0 8px 24px rgba(0,0,0,.10);
+      --radius:18px;
+      --radius-lg:26px;
+      --max:1100px;
+    }
+
+    
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      color:var(--text);
+      background:#eef2f6;
+    }
+    img{max-width:100%; display:block;}
+    h1,h2,h3{margin:0 0 .6rem}
+    h1{font-size:clamp(28px,5vw,40px);}
+    h2{font-size:clamp(22px,3.4vw,28px);}
+    p{margin:.2rem 0 1rem;}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin-inline:auto; padding:0 20px;}
+
+    
+    header{
+      position:sticky; top:0; z-index:20;
+      background:#0f1318; color:#dfe7f1; box-shadow:var(--shadow);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      height:64px;
+    }
+    .brand{font-weight:700; letter-spacing:.4px}
+    .brand .plus{color:var(--brand);}
+    nav ul{display:flex; gap:26px; list-style:none; padding:0; margin:0;}
+    nav a{opacity:.9}
+    nav a.active, nav a:hover{color:var(--brand); opacity:1}
+    .burger{display:none; background:none; border:0; color:#dfe7f1; font-size:28px}
+
+    
+    .hero{
+      background:#fff;
+      padding:72px 0;
+      border-bottom:1px solid #e7edf5;
+    }
+    .hero .grid{
+      display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:40px;
+    }
+    .lead{font-size:clamp(18px,2.6vw,22px); color:#2a3441}
+    .btn{
+      display:inline-block; padding:12px 20px; border-radius:10px; font-weight:700;
+      background:var(--brand); color:#032; box-shadow:var(--shadow); border:2px solid transparent;
+    }
+    .btn:hover{transform:translateY(-1px); background:var(--brand-strong)}
+    .illustr{
+      aspect-ratio:4/3; background:
+        radial-gradient(120px 120px at 90% 15%, rgba(23,212,194,.15), transparent 60%),
+        radial-gradient(140px 140px at 10% 90%, rgba(23,212,194,.18), transparent 60%),
+        linear-gradient(180deg, #fcfeff, #eef5fb);
+      border-radius:var(--radius-lg);
+      display:grid; place-items:center; padding:24px; border:1px solid #e8eef6;
+    }
+    .illustr svg{max-width:90%; height:auto}
+
+    
+    section{padding:70px 0;}
+    .section-title{
+      text-align:center; color:#2a3441; margin-bottom:28px;
+    }
+
+    
+    .about{
+      background:#fff; border-top:1px solid #eef3f8; border-bottom:1px solid #eef3f8;
+    }
+    .about .grid{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+    }
+    .cv{display:inline-block; padding:10px 16px; background:var(--brand); color:#032; border-radius:10px; font-weight:700}
+    .avatar{
+      width:min(260px,70%); aspect-ratio:1/1; border-radius:999px; margin-inline:auto;
+      border:6px solid rgba(23,212,194,.45); box-shadow:var(--shadow); overflow:hidden;
+    }
+
+    
+    .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+    .card{
+      background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow);
+      border:1px solid #e6ebf4;
+      display:flex; flex-direction:column; gap:10px; justify-content:space-between;
+      min-height:185px;
+    }
+    .tags{font-size:.9rem; color:#59708b}
+    .card .btn{align-self:flex-start; padding:8px 16px}
+
+    
+    .skills{
+      background:#fff; border-top:1px solid #eef3f8; border-bottom:1px solid #eef3f8;
+    }
+    .skills .grid{display:grid; grid-template-columns:1fr 1fr; gap:26px}
+    .panel{background:var(--card); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); border:1px solid #e6ebf4;}
+    .bar{height:10px; background:#dfe7f1; border-radius:999px; overflow:hidden}
+    .bar span{display:block; height:100%; width:0; background:var(--brand); border-radius:999px; transition:width .9s ease-out}
+    .row{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px; margin:12px 0}
+    .row label{white-space:nowrap; color:#47576c}
+
+    
+    .contact{
+      color:#eaf4ff;
+      background:#0f1318;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .contact h2{color:#eaf4ff}
+    .contact .grid{
+      display:grid; grid-template-columns:1fr; gap:18px; max-width:720px;
+      margin-inline:auto;
+    }
+    .contact strong{color:var(--brand)}
+    .field{display:grid; gap:8px}
+    .flex-2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    input, textarea{
+      font:inherit; border-radius:10px; border:1px solid #263142; background:#121923; color:#eaf4ff;
+      padding:12px 14px; outline:none;
+    }
+    textarea{min-height:160px; resize:vertical}
+    .error{color:#ffb4b4; font-size:.9rem; display:none}
+    .send{justify-self:center; width:180px; background:var(--brand); color:#032; padding:12px 18px; border-radius:12px; border:0; font-weight:800}
+    .send:hover{background:var(--brand-strong); cursor:pointer}
+
+    
+    footer{
+      background:#0f1318; color:#b9c7d8; padding:16px 0; font-size:.95rem; border-top:1px solid rgba(255,255,255,.06);
+    }
+    footer .container{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    footer a{color:var(--brand)}
+
+    
+    @media (max-width: 960px){
+      .hero .grid, .about .grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 720px){
+      nav ul{display:none}
+      nav ul.open{display:flex; flex-direction:column; position:absolute; top:64px; right:14px; background:#0f1318; padding:16px; border-radius:12px; box-shadow:var(--shadow)}
+      .burger{display:block}
+      .cards{grid-template-columns:1fr}
+      .skills .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header>
+    <div class="container nav">
+      <div class="brand">ZANNOU<span class="plus"> Marie-Michelle</span></div>
+
+      <button class="burger" aria-label="Ouvrir le menu">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul id="menu">
+          <li><a class="active" href="#accueil">Accueil</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  
+  <section class="hero" id="accueil">
+    <div class="container grid">
+      <div>
+        <h1>Je suis <span style="color:var(--brand)">Marie-Michelle</span>, Développeur en devenir passionnée par le web, le design et l'agronomie!</h1>
+        <p class="lead">Voici une sélection de projets pratiques réalisés en HTML, CSS et JavaScript. Mon objectif : apprendre vite, créer proprement et partager.</p>
+        <a class="btn" href="#projets">Voir mes projets</a>
+      </div>
+
+      <div class="illustr">
+        <img src="header.jpg" alt="Illustration développeur">
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="apropos">
+    <div class="container">
+      <h2 class="section-title">À propos</h2>
+      <div class="grid">
+        <div>
+          <p>Je m’appelle <strong>Marie-Michelle</strong>, passionné(e) par la création de sites web modernes et interactifs.</p>
+          <p>Je suis actuellement étudiant(e) en <strong style="color:var(--brand)">agronomie et je suis une formation en développement web.</strong> De ce fait, je cherche à améliorer mes compétences en JavaScript, HTML et CSS.</p>
+          <p>J’adore transformer mes idées en projets concrets et expérimenter avec les nouvelles technologies.</p>
+          <a class="cv" href="cv.pdf" download>Télécharger mon CV</a>
+        </div>
+        <div class="avatar">
+          <img src="nature.jpg" alt="Portrait de [ZANNOU Marie-Michelle]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="projets">
+    <div class="container">
+      <h2 class="section-title">Mes Projets</h2>
+
+      <div class="cards">
+        <article class="card">
+          <p>Un manipulateur de dates.</p>
+          <p class="tags">#html, #css, #js</p>
+          <a class="btn" href="Exercise3.html" aria-label="Voir le projet 1">Voir</a>
+        </article>
+
+        <article class="card">
+          <p>Un calculateur d'un prêt hypothécaire.</p>
+          <p class="tags">#html, #css, #js</p>
+          <a class="btn" href="Calculateur.html" aria-label="Voir le projet 2">Voir</a>
+        </article>
+
+        <article class="card">
+          <p>Affichage d'une horloge en temps réel.</p>
+          <p class="tags">#html, #css, #js</p>
+          <a class="btn" href="temps_reel.html" aria-label="Voir le projet 3">Voir</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="competences">
+    <div class="container">
+      <h2 class="section-title">Mes Compétences</h2>
+
+      <div class="grid">
+        <div class="panel">
+          <h3>Soft Skills</h3>
+          <div class="row">
+            <label>Gestion de projet</label>
+            <div class="bar"><span data-level="85"></span></div>
+          </div>
+          <div class="row">
+            <label>Résolution de problème</label>
+            <div class="bar"><span data-level="70"></span></div>
+          </div>
+          <div class="row">
+            <label>Adaptabilité</label>
+            <div class="bar"><span data-level="90"></span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Hard Skills</h3>
+          <div class="row">
+            <label>HTML</label>
+            <div class="bar"><span data-level="95"></span></div>
+          </div>
+          <div class="row">
+            <label>CSS</label>
+            <div class="bar"><span data-level="80"></span></div>
+          </div>
+          <div class="row">
+            <label>JavaScript</label>
+            <div class="bar"><span data-level="75"></span></div>
+          </div>
+          <div class="row">
+            <label>VS Code</label>
+            <div class="bar"><span data-level="88"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom:8px">Vous avez un <strong>projet</strong> en tête ?</h2>
+      <p style="text-align:center; margin-top:0; margin-bottom:26px;">N’hésitez pas à me <strong>contacter</strong></p>
+
+      <form id="form" class="grid" novalidate>
+        <div class="flex-2">
+          <div class="field">
+            <label for="prenom">Votre prénom</label>
+            <input id="prenom" name="prenom" placeholder="John" required />
+            <small class="error">Indiquez votre prénom.</small>
+          </div>
+          <div class="field">
+            <label for="nom">Votre nom</label>
+            <input id="nom" name="nom" placeholder="Snow" required />
+            <small class="error">Indiquez votre nom.</small>
+          </div>
+        </div>
+        <div class="field">
+            <label for="email">Votre addresse email</label>
+            <input id="email" name="email" placeholder="john@gmail.com" required />
+            <small class="error">Indiquez votre adresse email.</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sujet">Votre sujet</label>
+          <input id="sujet" name="sujet" placeholder="Développement d'un site vitrine" required />
+          <small class="error">Ajoutez un sujet.</small>
+        </div>
+
+        <div class="field">
+          <label for="message">Votre message</label>
+          <textarea id="message" name="message" placeholder="Écrivez votre message ici…" required></textarea>
+          <small class="error">Le message doit contenir au moins 10 caractères.</small>
+        </div>
+
+        <button class="send" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>Designed by <a href="#">[Marie-Michelle]</a> with HTML CSS JS</div>
+      <div>Tous droits réservés – <span id="year"></span></div>
+    </div>
+  </footer>
+
+  <script>
+    
+    const burger = document.querySelector('.burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => menu.classList.toggle('open'));
+
+    
+    const links = [...document.querySelectorAll('nav a')];
+    const ids = links.map(a => document.querySelector(a.getAttribute('href')));
+    const setActive = () => {
+      const fromTop = window.scrollY + 80;
+      links.forEach((a,i) => {
+        const sec = ids[i];
+        if(sec.offsetTop <= fromTop && sec.offsetTop + sec.offsetHeight > fromTop){
+          links.forEach(l => l.classList.remove('active'));
+          a.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', setActive);
+    setActive();
+
+    
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.querySelectorAll('.bar span').forEach(span=>{
+            const level = span.dataset.level || 0;
+            span.style.width = level + '%';
+          });
+          io.disconnect(); 
+        }
+      });
+    }, {threshold:.25});
+    const skills = document.querySelector('.skills .grid');
+    if(skills) io.observe(skills);
+
+    
+    const form = document.getElementById('form');
+    const showError = (el, msg) => {
+      const small = el.parentElement.querySelector('.error');
+      if(small){ small.textContent = msg; small.style.display='block'; }
+      el.setAttribute('aria-invalid','true');
+    };
+    const clearError = (el) => {
+      const small = el.parentElement.querySelector('.error');
+      if(small){ small.style.display='none'; }
+      el.removeAttribute('aria-invalid');
+    };
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      let ok = true;
+
+      const prenom = form.prenom, nom = form.nom, sujet = form.sujet, message = form.message;
+
+      
+      if(!prenom.value.trim()){ ok=false; showError(prenom, 'Indiquez votre prénom.'); } else clearError(prenom);
+      if(!nom.value.trim()){ ok=false; showError(nom, 'Indiquez votre nom.'); } else clearError(nom);
+      if(!sujet.value.trim()){ ok=false; showError(sujet, 'Ajoutez un sujet.'); } else clearError(sujet);
+      if(!message.value.trim() || message.value.trim().length < 10){
+        ok=false; showError(message, 'Le message doit contenir au moins 10 caractères.');
+      } else clearError(message);
+
+      if(ok){
+        alert('Merci ! Votre message a bien été envoyé.');
+        form.reset();
+      }
+    });
+
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

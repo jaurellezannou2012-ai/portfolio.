@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Exercise 3 - Dates</title>
+</head>
+<body>
+  <label for="dateStr">Saisissez une date (JJ-MM-AAAA) :</label>
+  <input id="dateStr" type="text" placeholder="ex: 31-08-2025" />
+  <p id="day">Jour : </p>
+  <p id="month">Mois : </p>
+  <p id="year">Année : </p>
+  <p id="diff">Différence (jours) entre aujourd'hui et la date saisie : </p>
+
+  <script>
+    const dateInput = document.getElementById('dateStr');
+    const dayP = document.getElementById('day');
+    const monthP = document.getElementById('month');
+    const yearP = document.getElementById('year');
+    const diffP = document.getElementById('diff');
+
+    function parseDDMMYYYY(str) {
+
+      const parts = str.trim().split('-');
+      if (parts.length !== 3) return null;
+      const [jj, mm, aaaa] = parts;
+      const day = parseInt(jj, 10);
+      const month = parseInt(mm, 10);
+      const year = parseInt(aaaa, 10);
+      if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
+      
+      const d = new Date(year, month - 1, day);
+
+      if (d.getFullYear() !== year || d.getMonth() !== (month - 1) || d.getDate() !== day) return null;
+      return d;
+    }
+
+    function update() {
+      const s = dateInput.value;
+      const d = parseDDMMYYYY(s);
+      if (!d) {
+        dayP.textContent = 'Jour : (date invalide)';
+        monthP.textContent = 'Mois :';
+        yearP.textContent = 'Année :';
+        diffP.textContent = 'Différence (jours) : (date invalide)';
+        return;
+      }
+      dayP.textContent = 'Jour : ' + d.getDate();
+      monthP.textContent = 'Mois : ' + (d.getMonth() + 1);
+      yearP.textContent = 'Année : ' + d.getFullYear();
+
+      const today = new Date();
+      const utc1 = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+      const utc2 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+      const diffDays = Math.floor((utc2 - utc1) / (1000 * 60 * 60 * 24));
+      diffP.textContent = 'Différence (jours) entre aujourd\'hui et la date saisie : ' + diffDays;
+    }
+
+    dateInput.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>

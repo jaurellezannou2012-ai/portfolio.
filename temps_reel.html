@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Horloge en temps réel</title>
+  <style>
+    input { font-size: 1.5rem; width: 200px; text-align: center; }
+  </style>
+</head>
+<body>
+  <input id="clock" readonly />
+
+  <script>
+    const clockInput = document.getElementById('clock');
+
+    function pad(n){ return n.toString().padStart(2,'0'); }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = pad(now.getHours());
+      const mm = pad(now.getMinutes());
+      const ss = pad(now.getSeconds());
+      clockInput.value = `${hh}:${mm}:${ss}`;
+    
+      setTimeout(updateClock, 1000);
+    }
+
+    updateClock();
+  </script>
+</body>
+</html>
